@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "autodev-agent"
+version = "1.0.0"
+description = "Autonomous developer agent — agentic workflow orchestrator for software engineering"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Shweta Kirave"},
+]
+
+dependencies = [
+    "openai>=1.30",
+    "requests>=2.31",
+    "rich>=13.0",
+    "pyyaml>=6.0",
+    "prompt-toolkit>=3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.4",
+    "mypy>=1.10",
+    "pytest>=8.0",
+]
+
+[project.scripts]
+autodev = "autodev.cli:main"
+autodev-mcp = "autodev.mcp_server:main"
+
+[project.urls]
+Repository = "https://github.com/shwe2498/autodev-agent"
+
+[tool.setuptools.packages.find]
+include = ["autodev*"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true

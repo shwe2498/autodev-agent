@@ -1,0 +1,67 @@
+# AutoDev Agent — Example Configuration
+# Copy to autodev.yaml and customize for your project.
+
+# LLM Configuration
+llm:
+  provider: "azure"                     # "openai", "azure", or "anthropic"
+  model: "gpt-4o"
+  # Azure OpenAI (if provider: azure)
+  azure_endpoint: ""                    # e.g., https://your-resource.openai.azure.com
+  azure_deployment: ""                  # e.g., gpt-4o
+  # OpenAI (if provider: openai)
+  openai_api_key: ""                    # or set OPENAI_API_KEY env var
+  temperature: 0.1
+  max_tokens: 16384
+  max_tool_rounds: 40
+
+# Git Configuration
+git:
+  username: "your-username"
+  email: "you@example.com"
+
+# Issue Tracker (Jira Cloud compatible)
+issue_tracker:
+  base_url: "https://your-org.atlassian.net"
+  email: "you@example.com"
+  api_token: ""                         # or set ISSUE_TRACKER_TOKEN env var
+  project_key: "PROJ"
+
+# Git Hosting (Bitbucket Server / GitHub / GitLab)
+git_host:
+  base_url: "https://git.example.com"
+  user: "your-username"
+  token: ""                             # or set GIT_HOST_TOKEN env var
+  upstream_project: "UPSTREAM"
+  fork_project: "YOUR_FORK"
+  repo_slug: "your-repo"
+
+# CI Server (Jenkins compatible)
+ci:
+  base_url: "https://ci.example.com"
+  user: "your-username"
+  api_token: ""                         # or set CI_TOKEN env var
+  job_name: "your-project-build"
+  platforms: ["linux", "win"]
+  verify_ssl: true
+  request_timeout: 30
+
+# Workspace
+workspace:
+  project_dir: "/path/to/your/project"
+  journal_path: "~/.autodev/journal.md"
+
+# Build Commands (customize for your project)
+build:
+  compile_cmd: "mvn compile -q"
+  smoke_test_cmd: "mvn test -q"
+  quality_cmd: "mvn checkstyle:check -q"
+
+# Self-correction
+self_correction:
+  max_retries_attended: 3
+  max_retries_unattended: 5
+
+# Watch mode
+watch:
+  poll_interval: 120
+  approval_poll_interval: 60

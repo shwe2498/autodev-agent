@@ -1,0 +1,32 @@
+{
+  "name": "AutoDev Agent",
+  "description": "Autonomous developer agent that orchestrates the full software development lifecycle — from ticket to merged PR. Integrates with issue trackers, git hosting, CI servers, and wiki platforms via configurable API clients.",
+  "version": "1.0.0",
+  "capabilities": [
+    "develop — Implement tickets end-to-end (bug fix or feature)",
+    "revise — Update existing PRs based on review feedback",
+    "review — Autonomous code review of pull requests",
+    "ship — Commit, push, create PR, trigger CI",
+    "smart-ci — Intelligent test selection based on code changes",
+    "create-test — AI-assisted test suite authoring",
+    "scan — Quality gate / pre-push checks",
+    "status — Morning brief (workspace state, PRs, CI, board)",
+    "next — Suggest most impactful next action",
+    "watch — Daemon mode: auto-dispatch pipelines from board",
+    "chat — Interactive REPL for natural language commands"
+  ],
+  "tools": [
+    "run_shell", "read_file", "write_file", "edit_file", "search_code",
+    "issue_tracker_request", "git_host_request", "wiki_request", "ci_request",
+    "list_test_suites", "find_similar_code", "get_affected_tests",
+    "get_import_map_summary", "run_pipeline"
+  ],
+  "mcp": {
+    "transports": ["stdio", "sse"],
+    "protocol_version": "2024-11-05"
+  },
+  "auth": {
+    "type": "api-key",
+    "header": "X-AutoDev-API-Key"
+  }
+}
